@@ -106,6 +106,7 @@ def top(cfg):
   </div></section>
 </div>
 {CLASS_JS}
+<script>document.title={cfg['title']!r};</script>
 '''
 
 FINALSALE='''<style>.c-order-form .ra-final{margin:10px 0 0;text-align:center;font-size:13px;line-height:1.5;color:#BDBDC2;font-family:Montserrat,system-ui,sans-serif}.c-order-form .ra-final a{color:#C9971F;text-decoration:underline}</style>
@@ -165,9 +166,10 @@ def thanks(cfg):
   <div style="height:90px"></div>
 {FOOT}</div>
 {CLASS_JS}
+<script>document.title={cfg['title']!r};</script>
 '''
 
-REPLAY=dict(name='Replay Checkout (rapads.co/replay)',btnlbl='Yes! Get The Replay',navbtn='Get The Replay',eyebrow='Lifetime Replay Access',
+REPLAY=dict(name='Replay Checkout (rapads.co/replay)',btnlbl='Yes! Get The Replay',title='Lifetime Replay: Never Film Ads Again Masterclass',navbtn='Get The Replay',eyebrow='Lifetime Replay Access',
   h1='<span class="ln">Keep The Never Film Ads Again</span> <span class="ln">Masterclass Recording Forever</span> <span class="ln"><span class="goldtext">For Just $47</span></span>',
   sub='<b>There are no free replays.</b> Get lifetime access to the recording so you can come back to it&nbsp;anytime.',
   kit_eyebrow='The Lifetime Replay',kit_h2='Everything You Get',
@@ -176,7 +178,7 @@ REPLAY=dict(name='Replay Checkout (rapads.co/replay)',btnlbl='Yes! Get The Repla
        ('03','What You Learn','How To Cut Your CPA By 50%+','How to lower your ad costs on Meta without filming any of your own&nbsp;ads.')],
   price='$47',note='Your replay link is emailed to you after the live class&nbsp;ends.',co_h2='Input Your Info Below &amp; Get The Replay',
   final_h2='Keep The Class Forever',final_p='Lifetime access to the full Never Film Ads Again Masterclass recording, for just $47.')
-CALL=dict(name='Call Checkout (rapads.co/call)',btnlbl='Yes! Book My Call',navbtn='Book Your Call',eyebrow='1-On-1 With Carson',
+CALL=dict(name='Call Checkout (rapads.co/call)',btnlbl='Yes! Book My Call',title='1-On-1 Implementation Call With Carson',navbtn='Book Your Call',eyebrow='1-On-1 With Carson',
   h1='<span class="ln">Get A 1-On-1 Implementation</span> <span class="ln">Call With Carson</span> <span class="ln"><span class="goldtext">For Just $97</span></span>',
   sub='<b>Up to an hour with Carson directly,</b> instead of competing with everyone else during Q&amp;A on the&nbsp;class.',
   kit_eyebrow='Your Implementation Call',kit_h2='What You Get',
@@ -188,14 +190,14 @@ CALL=dict(name='Call Checkout (rapads.co/call)',btnlbl='Yes! Book My Call',navbt
   final_h2='Get Carson On Your Ads',final_p='Up to an hour, 1-on-1, focused on your ads and your offer. Just $97.')
 
 CALURL='https://calendly.com/rapadcreatives/book-with-carson-implementation-call'
-REPLAY_TY=dict(name='Replay Confirmed',h1='You\'re In. <span class="goldtext">Your Replay Is Locked&nbsp;In.</span>',
+REPLAY_TY=dict(name='Replay Confirmed',title="You're In: Lifetime Replay",h1='You\'re In. <span class="goldtext">Your Replay Is Locked&nbsp;In.</span>',
   sub='Your receipt is on its way to your inbox.',
   body='''    <div class="tysteps">
       <div class="tystep"><span class="sn">Step 1</span><h3>Show Up Live If You Can</h3><p>The class is <b data-classday style="color:var(--pearl)">Tuesday</b> at 7:00 PM ET. Come live so you can ask your questions in the&nbsp;Q&amp;A.</p></div>
       <div class="tystep"><span class="sn">Step 2</span><h3>Watch For Your Replay Link</h3><p>We'll email it to you after the class ends. It's yours to keep, so come back to it&nbsp;anytime.</p></div>
       <div class="tystep"><span class="sn">Optional</span><h3>Want Carson's Help Putting It To Work?</h3><p>Get up to an hour 1-on-1 with Carson, focused on your own ads and offer, for&nbsp;$97.</p><a class="btn" href="https://rapads.co/call">Book A Call With Carson</a></div>
     </div>''')
-CALL_TY=dict(name='Call Confirmed',h1='You\'re In. <span class="goldtext">Now Pick Your&nbsp;Time.</span>',
+CALL_TY=dict(name='Call Confirmed',title="You're In: Pick Your Call Time",h1='You\'re In. <span class="goldtext">Now Pick Your&nbsp;Time.</span>',
   sub='Choose a time below for your 1-on-1 implementation call with Carson. It\'s up to an hour on&nbsp;Zoom.',
   body=f'''    <div class="calbox"><iframe id="ra-cal" title="Book your call with Carson" src="{CALURL}?hide_gdpr_banner=1"></iframe></div>
     <p class="lead narrow" style="font-size:14px;margin-top:18px">Can't find a time that works? Email <a href="mailto:carson@rapads.co" style="color:var(--gold)">carson@rapads.co</a>.</p>
