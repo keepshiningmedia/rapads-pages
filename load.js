@@ -4,7 +4,7 @@
 (function(){
   var me=document.currentScript, page=(me&&me.getAttribute('data-page'))||'sales-page';
   /* Proof blocks follow the page they sit on, so a copied block still shows the right version. */
-  if(/-proof$/.test(page)){page=(/^\/call/.test(location.pathname)?'call':'replay')+'-proof';}
+  if(/^(replay|call)-(proof|confirmed)$/.test(page)){page=(/^\/call/.test(location.pathname)?'call':'replay')+page.replace(/^(replay|call)/,'');}
   var R=document.createElement('div'); R.className='ram-root'; R.style.cssText='min-height:'+((me&&me.getAttribute('data-minh'))||'300px')+';background:#0B0B0C';
   if(me&&me.parentNode)me.parentNode.insertBefore(R,me); else document.body.appendChild(R);
   var SRC=['https://raw.githubusercontent.com/keepshiningmedia/rapads-pages/main/'+page+'.html',
