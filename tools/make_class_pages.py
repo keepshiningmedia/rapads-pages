@@ -210,8 +210,14 @@ CALL_TY=dict(name='Call Confirmed',title="You're In: Pick Your Call Time",h1='Yo
 }})();
 </script>''')
 
+SWAP="""<script>
+/* Safety net: if this replay thank-you block is sitting on a /call page, swap in the call version. */
+(function(){if(!/^\\/call/.test(location.pathname))return;var r=document.currentScript&&document.currentScript.closest('.ram-root');if(!r)return;r.style.visibility='hidden';
+fetch('https://raw.githubusercontent.com/keepshiningmedia/rapads-pages/main/call-confirmed.html',{cache:'no-cache'}).then(function(x){return x.text();}).then(function(h){r.innerHTML=h;[].slice.call(r.querySelectorAll('script')).forEach(function(o){var n=document.createElement('script');n.text=o.text;o.parentNode.replaceChild(n,o);});r.style.visibility='';}).catch(function(){r.style.visibility='';});})();
+</script>
+"""
 out={'replay.html':top(REPLAY),'replay-proof.html':proof(REPLAY),'call.html':top(CALL),'call-proof.html':proof(CALL),
-     'replay-confirmed.html':thanks(REPLAY_TY),'call-confirmed.html':thanks(CALL_TY)}
+     'replay-confirmed.html':SWAP+thanks(REPLAY_TY),'call-confirmed.html':thanks(CALL_TY)}
 import re as _re
 for k in list(out):
     v=out[k]

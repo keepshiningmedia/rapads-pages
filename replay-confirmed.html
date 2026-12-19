@@ -1,3 +1,8 @@
+<script>
+/* Safety net: if this replay thank-you block is sitting on a /call page, swap in the call version. */
+(function(){if(!/^\/call/.test(location.pathname))return;var r=document.currentScript&&document.currentScript.closest('.ram-root');if(!r)return;r.style.visibility='hidden';
+fetch('https://raw.githubusercontent.com/keepshiningmedia/rapads-pages/main/call-confirmed.html',{cache:'no-cache'}).then(function(x){return x.text();}).then(function(h){r.innerHTML=h;[].slice.call(r.querySelectorAll('script')).forEach(function(o){var n=document.createElement('script');n.text=o.text;o.parentNode.replaceChild(n,o);});r.style.visibility='';}).catch(function(){r.style.visibility='';});})();
+</script>
 <!-- Replay Confirmed (full page). Source: github.com/keepshiningmedia/rapads-pages -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
