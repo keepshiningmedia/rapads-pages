@@ -19,3 +19,8 @@ Each GHL Custom Code element has one line: `<script src="https://cdn.jsdelivr.ne
 - `/replay-confirmed`: `replay-confirmed`
 - `/call-confirmed`: `call-confirmed` (embeds the Book With Carson Calendly)
 The pages are generated from `sales-page.html` sections by `tools/make_class_pages.py` so proof stays in sync.
+
+## /booked (post-booking page)
+- `booked.html` is the full /booked page. GHL holds only the loader:
+  `<script src="https://cdn.jsdelivr.net/gh/keepshiningmedia/rapads-pages@main/load.js" data-page="booked"></script>`
+- Video chapters: search `CHAPTERS` in booked.html. Thumbnail: `booked-poster.jpg`.
