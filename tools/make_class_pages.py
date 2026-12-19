@@ -109,7 +109,7 @@ def top(cfg):
 <script>(function(T){{function s(){{if(document.title!==T)document.title=T;}}s();var n=0,i=setInterval(function(){{s();if(++n>30)clearInterval(i);}},500);try{{new MutationObserver(s).observe(document.querySelector('title')||document.head,{{childList:true,subtree:true,characterData:true}});}}catch(e){{}}}})({cfg['title']!r});</script>
 '''
 
-FINALSALE='''<style>.c-order-form .ra-final{margin:10px 0 0;text-align:center;font-size:13px;line-height:1.5;color:#BDBDC2;font-family:Montserrat,system-ui,sans-serif}.c-order-form .ra-final a{color:#C9971F;text-decoration:underline}</style>
+FINALSALE='''<style>.c-order-form{max-width:680px!important;width:calc(100% - 32px)!important;margin:24px auto 0!important;border-radius:20px!important;overflow:hidden!important;border:1px solid rgba(201,151,31,.55)!important;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(201,151,31,.07)!important;background:#fff!important}.c-order-form .order-form__surface{padding:28px 30px 24px!important}@media(max-width:600px){.c-order-form .order-form__surface{padding:20px 16px!important}}.c-section:has(.c-order-form),.c-section:has(.c-order-form) .c-row,.c-section:has(.c-order-form) .c-column,.c-section:has(.c-order-form) .inner{background:#0B0B0C!important}.c-section:has(.c-order-form){padding:8px 0 70px!important}.c-order-form .ra-final{margin:10px 0 0;text-align:center;font-size:13px;line-height:1.5;color:#BDBDC2;font-family:Montserrat,system-ui,sans-serif}.c-order-form .ra-final a{color:#C9971F;text-decoration:underline}</style>
 <script>
 (function(){
   var LBL=(document.currentScript&&document.currentScript.getAttribute('data-btn'))||'';
