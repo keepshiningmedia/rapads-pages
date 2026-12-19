@@ -45,6 +45,7 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
   .ram .hero{padding-top:30px}
   .ram .vtop .r1{font-size:10px;letter-spacing:.1em}.ram .vtop .r2{font-size:10.5px}
   .ram .hero h1{font-size:26px}
+  .ram .hero h1 .ln{display:inline}
   .ram .hero .sub2{font-size:15px}
   .ram .kit-item{grid-template-columns:1fr;gap:6px;padding:18px}
   .ram .kno{font-size:24px}
@@ -207,6 +208,12 @@ CALL_TY=dict(name='Call Confirmed',h1='You\'re In. <span class="goldtext">Now Pi
 
 out={'replay.html':top(REPLAY),'replay-proof.html':proof(REPLAY),'call.html':top(CALL),'call-proof.html':proof(CALL),
      'replay-confirmed.html':thanks(REPLAY_TY),'call-confirmed.html':thanks(CALL_TY)}
+import re as _re
+for k in list(out):
+    v=out[k]
+    for a in ['1-on-1','1-On-1']:
+        v=v.replace('>'+a,'>'+a.replace('-','&#8209;')).replace(' '+a,' '+a.replace('-','&#8209;'))
+    out[k]=v
 for k,v in out.items():
     assert '\u2014' not in v and '\u2013' not in v, k
     open(R+k,'w',encoding='utf-8').write(v); print(k,len(v))
