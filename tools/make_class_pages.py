@@ -111,7 +111,9 @@ def top(cfg):
 FINALSALE='''<style>.c-order-form .ra-final{margin:10px 0 0;text-align:center;font-size:13px;line-height:1.5;color:#BDBDC2;font-family:Montserrat,system-ui,sans-serif}.c-order-form .ra-final a{color:#C9971F;text-decoration:underline}</style>
 <script>
 (function(){
-  function add(){var f=document.querySelector('.c-order-form .order-form__footer');if(!f||f.parentNode.querySelector('.ra-final'))return;
+  var LBL=(document.currentScript&&document.currentScript.getAttribute('data-btn'))||'';
+  function label(){if(!LBL)return;document.querySelectorAll('.c-order-form .order-form__cta-text > span').forEach(function(t){if(t.textContent!==LBL)t.textContent=LBL;});}
+  function add(){label();var f=document.querySelector('.c-order-form .order-form__footer');if(!f||f.parentNode.querySelector('.ra-final'))return;
     var p=document.createElement('p');p.className='ra-final';p.innerHTML='All sales final. See our <a href="https://rapads.co/terms-of-service" target="_blank" rel="noopener">Terms of Service</a>.';f.insertAdjacentElement('afterend',p);}
   add();var n=0,t=setInterval(function(){add();if(++n>40)clearInterval(t);},500);
   try{new MutationObserver(add).observe(document.body,{childList:true,subtree:true});}catch(e){}
@@ -143,7 +145,7 @@ def proof(cfg):
   </div>
 {FOOT}</div>
 {CLASS_JS}
-{FINALSALE}
+{FINALSALE.replace('<script>','<script data-btn="'+cfg['btnlbl']+'">',1)}
 '''
 
 def thanks(cfg):
@@ -165,7 +167,7 @@ def thanks(cfg):
 {CLASS_JS}
 '''
 
-REPLAY=dict(name='Replay Checkout (rapads.co/replay)',navbtn='Get The Replay',eyebrow='Lifetime Replay Access',
+REPLAY=dict(name='Replay Checkout (rapads.co/replay)',btnlbl='Yes! Get The Replay',navbtn='Get The Replay',eyebrow='Lifetime Replay Access',
   h1='<span class="ln">Keep The Never Film Ads Again</span> <span class="ln">Masterclass Recording Forever</span> <span class="ln"><span class="goldtext">For Just $47</span></span>',
   sub='<b>There are no free replays.</b> Get lifetime access to the recording so you can come back to it&nbsp;anytime.',
   kit_eyebrow='The Lifetime Replay',kit_h2='Everything You Get',
@@ -174,7 +176,7 @@ REPLAY=dict(name='Replay Checkout (rapads.co/replay)',navbtn='Get The Replay',ey
        ('03','What You Learn','How To Cut Your CPA By 50%+','How to lower your ad costs on Meta without filming any of your own&nbsp;ads.')],
   price='$47',note='Your replay link is emailed to you after the live class&nbsp;ends.',co_h2='Input Your Info Below &amp; Get The Replay',
   final_h2='Keep The Class Forever',final_p='Lifetime access to the full Never Film Ads Again Masterclass recording, for just $47.')
-CALL=dict(name='Call Checkout (rapads.co/call)',navbtn='Book Your Call',eyebrow='1-On-1 With Carson',
+CALL=dict(name='Call Checkout (rapads.co/call)',btnlbl='Yes! Book My Call',navbtn='Book Your Call',eyebrow='1-On-1 With Carson',
   h1='<span class="ln">Get A 1-On-1 Implementation</span> <span class="ln">Call With Carson</span> <span class="ln"><span class="goldtext">For Just $97</span></span>',
   sub='<b>Up to an hour with Carson directly,</b> instead of competing with everyone else during Q&amp;A on the&nbsp;class.',
   kit_eyebrow='Your Implementation Call',kit_h2='What You Get',

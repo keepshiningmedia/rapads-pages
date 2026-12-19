@@ -428,9 +428,11 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
 })();
 </script>
 <style>.c-order-form .ra-final{margin:10px 0 0;text-align:center;font-size:13px;line-height:1.5;color:#BDBDC2;font-family:Montserrat,system-ui,sans-serif}.c-order-form .ra-final a{color:#C9971F;text-decoration:underline}</style>
-<script>
+<script data-btn="Yes! Get The Replay">
 (function(){
-  function add(){var f=document.querySelector('.c-order-form .order-form__footer');if(!f||f.parentNode.querySelector('.ra-final'))return;
+  var LBL=(document.currentScript&&document.currentScript.getAttribute('data-btn'))||'';
+  function label(){if(!LBL)return;document.querySelectorAll('.c-order-form .order-form__cta-text > span').forEach(function(t){if(t.textContent!==LBL)t.textContent=LBL;});}
+  function add(){label();var f=document.querySelector('.c-order-form .order-form__footer');if(!f||f.parentNode.querySelector('.ra-final'))return;
     var p=document.createElement('p');p.className='ra-final';p.innerHTML='All sales final. See our <a href="https://rapads.co/terms-of-service" target="_blank" rel="noopener">Terms of Service</a>.';f.insertAdjacentElement('afterend',p);}
   add();var n=0,t=setInterval(function(){add();if(++n>40)clearInterval(t);},500);
   try{new MutationObserver(add).observe(document.body,{childList:true,subtree:true});}catch(e){}
