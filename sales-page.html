@@ -260,6 +260,13 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
 .ram .vsl-save a{color:var(--pearl2);text-decoration:underline;text-underline-offset:3px}
 .ram .vsl-save a:hover{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.ram .btn.lit{animation:none;transform:none;box-shadow:0 0 0 2px var(--g3),0 12px 40px rgba(201,151,31,.6)}}
+.ram .vsl-unmute{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.18);border:0;padding:0;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}
+.ram .vsl-unmute span{display:flex;flex-direction:column;align-items:center;gap:10px;background:rgba(11,11,12,.88);border:2px solid var(--gold,#C9971F);border-radius:18px;padding:20px 30px;color:#fff;font:700 18px/1.25 inherit;font-family:inherit;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5);animation:ramPulse 2s ease-in-out infinite}
+.ram .vsl-unmute svg{width:46px;height:46px;fill:var(--gold,#C9971F)}
+.ram .vsl-unmute em{font-style:normal;font-weight:800;font-size:20px;color:var(--gold,#C9971F);letter-spacing:.02em}
+@keyframes ramPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@media (max-width:600px){.ram .vsl-unmute span{padding:12px 16px;font-size:14px;gap:6px}.ram .vsl-unmute svg{width:32px;height:32px}.ram .vsl-unmute em{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.ram .vsl-unmute span{animation:none}}
 </style>
 
 <div class="ram">
@@ -282,7 +289,7 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
       <h1 style="text-wrap:balance">We'll help you cut your CPA by <span class="goldtext">50%&nbsp;or&nbsp;more</span> with rap ads.</h1>
       <p class="lead" style="text-wrap:balance">We turn your top ad into a test batch of rap ads within 14 days. Book an audit call to see how this all works.</p>
 
-      <div class="vsl" style="aspect-ratio:1662/1080"><video controls playsinline preload="metadata" poster="https://files.leadconnectorhq.com/file/thumbnail/6b25d6cadd5f6a8bea632b28/thumbnail.jpg" src="https://assets.cdn.filesafe.space/Mik9cmwMwC3YUk7Hdiwd/media/6b25d6cadd5f6a8bea632b28.mp4"></video></div>
+      <div class="vsl" style="aspect-ratio:1662/1080"><video controls muted autoplay playsinline preload="auto" poster="https://cdn.jsdelivr.net/gh/keepshiningmedia/rapads-pages@main/vsl-poster.jpg" src="https://assets.cdn.filesafe.space/Mik9cmwMwC3YUk7Hdiwd/media/6b25d6cadd5f6a8bea632b28.mp4"></video></div>
 
       <div class="vchap" id="vchap">
         <div class="vchap-rail" id="vchap-rail"><span class="vchap-fill" id="vchap-fill"></span></div>
@@ -824,11 +831,22 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
   var v=document.querySelector('.ram .vsl video'), cta=document.getElementById('vsl-cta'), save=document.getElementById('vsl-save');
   var list=document.getElementById('vchap-list'), rail=document.getElementById('vchap-rail'), fill=document.getElementById('vchap-fill');
   if(!v||!list)return;
+  /* Muted autoplay, like Vidalytics: plays silently with a "Click to listen" cover; first click restarts from 0:00 with sound. */
+  var ov=null, preview=false;
+  function unmute(restart){if(!preview)return;preview=false;if(ov){ov.remove();ov=null;}v.muted=false;v.controls=true;if(restart)v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  (function(){
+    v.muted=true; v.setAttribute('muted','');
+    ov=document.createElement('button'); ov.type='button'; ov.className='vsl-unmute'; ov.setAttribute('aria-label','Play the video with sound');
+    ov.innerHTML='<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.59 3L19 9.59 17.59 8.17 15.17 10.6 12.76 8.17 11.34 9.59 13.76 12l-2.42 2.41 1.42 1.42 2.41-2.42 2.42 2.42 1.42-1.42L16.59 12z"/></svg>Your video has already started<em>Click to listen</em></span>';
+    ov.onclick=function(){unmute(true);};
+    v.parentNode.appendChild(ov); preview=true; v.controls=false;
+    var p=v.play(); if(p&&p.catch)p.catch(function(){var t=ov&&ov.querySelector('span');if(t)t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><em>Click to watch</em>';});
+  })();
   function fmt(s){var m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+(x<10?'0':'')+x}
-  var btns=CHAPTERS.map(function(c){var b=document.createElement('button');b.type='button';b.className='vchap-btn';b.innerHTML='<b>'+fmt(c[0])+'</b>'+c[1];b.onclick=function(){v.currentTime=c[0];v.play();};list.appendChild(b);return b});
+  var btns=CHAPTERS.map(function(c){var b=document.createElement('button');b.type='button';b.className='vchap-btn';b.innerHTML='<b>'+fmt(c[0])+'</b>'+c[1];b.onclick=function(){unmute(false);v.currentTime=c[0];v.play();};list.appendChild(b);return b});
   function ticks(){if(!v.duration||rail.querySelector('.vchap-tick'))return;CHAPTERS.forEach(function(c,i){if(!i)return;var t=document.createElement('span');t.className='vchap-tick';t.style.left=(c[0]/v.duration*100)+'%';rail.appendChild(t)})}
   v.addEventListener('loadedmetadata',ticks);ticks();
-  rail.onclick=function(e){if(!v.duration)return;var r=rail.getBoundingClientRect();v.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*v.duration;};
+  rail.onclick=function(e){if(!v.duration)return;unmute(false);var r=rail.getBoundingClientRect();v.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*v.duration;};
   var cur=-1;
   function tick(){
     var t=v.currentTime||0;
@@ -842,7 +860,7 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
   tick();
   var shown=false;try{shown=sessionStorage.getItem('ramSave')==='1'}catch(e){}
   function showSave(){if(shown||!save)return;shown=true;save.classList.add('show');try{sessionStorage.setItem('ramSave','1')}catch(e){}}
-  v.addEventListener('pause',function(){if(!v.ended&&v.currentTime>3)showSave()});
+  v.addEventListener('pause',function(){if(!preview&&!v.ended&&v.currentTime>3)showSave()});
   document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0&&v.currentTime>3)showSave()});
 })();
 </script>
