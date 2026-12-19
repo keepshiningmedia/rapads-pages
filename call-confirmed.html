@@ -346,4 +346,4 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
   document.querySelectorAll('.ram a[href="#checkout"]').forEach(function(a){if(a.dataset.done)return;a.dataset.done=1;a.addEventListener('click',function(e){var t=document.getElementById('ra-checkout')||document.querySelector('.c-order-form');if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});});});
 })();
 </script>
-<script>document.title="You're In: Pick Your Call Time";</script>
+<script>(function(T){function s(){if(document.title!==T)document.title=T;}s();var n=0,i=setInterval(function(){s();if(++n>30)clearInterval(i);},500);try{new MutationObserver(s).observe(document.querySelector('title')||document.head,{childList:true,subtree:true,characterData:true});}catch(e){}})("You're In: Pick Your Call Time");</script>

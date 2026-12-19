@@ -106,7 +106,7 @@ def top(cfg):
   </div></section>
 </div>
 {CLASS_JS}
-<script>document.title={cfg['title']!r};</script>
+<script>(function(T){{function s(){{if(document.title!==T)document.title=T;}}s();var n=0,i=setInterval(function(){{s();if(++n>30)clearInterval(i);}},500);try{{new MutationObserver(s).observe(document.querySelector('title')||document.head,{{childList:true,subtree:true,characterData:true}});}}catch(e){{}}}})({cfg['title']!r});</script>
 '''
 
 FINALSALE='''<style>.c-order-form .ra-final{margin:10px 0 0;text-align:center;font-size:13px;line-height:1.5;color:#BDBDC2;font-family:Montserrat,system-ui,sans-serif}.c-order-form .ra-final a{color:#C9971F;text-decoration:underline}</style>
@@ -166,7 +166,7 @@ def thanks(cfg):
   <div style="height:90px"></div>
 {FOOT}</div>
 {CLASS_JS}
-<script>document.title={cfg['title']!r};</script>
+<script>(function(T){{function s(){{if(document.title!==T)document.title=T;}}s();var n=0,i=setInterval(function(){{s();if(++n>30)clearInterval(i);}},500);try{{new MutationObserver(s).observe(document.querySelector('title')||document.head,{{childList:true,subtree:true,characterData:true}});}}catch(e){{}}}})({cfg['title']!r});</script>
 '''
 
 REPLAY=dict(name='Replay Checkout (rapads.co/replay)',btnlbl='Yes! Get The Replay',title='Lifetime Replay: Never Film Ads Again Masterclass',navbtn='Get The Replay',eyebrow='Lifetime Replay Access',
