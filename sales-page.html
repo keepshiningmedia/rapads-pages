@@ -640,8 +640,8 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
     h.forEach(function(v,i){var b=document.createElement('i');b.style.height=v+'px';b.style.backgroundPosition=(i*7)+'% 0';w.appendChild(b);});
   });
   document.querySelectorAll('.ram a[href="#book"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.getElementById('book');if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});});});
-  /* After someone books, send them to the confirmation page. Leave empty to show Calendly's own confirmation. */
-  var BOOKED_URL='';
+  /* After someone books, send them to the confirmation page. */
+  var BOOKED_URL='https://rapads.co/booked';
   window.addEventListener('message',function(e){if(BOOKED_URL&&e.origin==='https://calendly.com'&&e.data&&e.data.event==='calendly.event_scheduled'){window.location.href=BOOKED_URL;}});
   document.querySelectorAll('.ram [data-dupe]').forEach(function(t){if(t.dataset.done)return;t.dataset.done=1;t.innerHTML+=t.innerHTML;});
 })();
