@@ -694,7 +694,7 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
   function utmQS(){var p=new URLSearchParams(location.search),q='&utm_source='+encodeURIComponent(SRC||'web');['utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(p.get(k))q+='&'+k+'='+encodeURIComponent(p.get(k));});return q;}
   var Q=[
     {k:'industry',t:'What kind of business do you run?',o:['Ecommerce','Software / SaaS','Info, coaching or digital products','Online service (agency)','Local business','Other']},
-    {k:'meta_ad_spend',t:'How much are you currently spending on ads per month?',o:['Under $15K a month','$15K to $30K a month','$30K to $100K a month','$100K to $250K a month','$250K+ a month']}
+    {k:'meta_ad_spend',t:'How much are you currently spending on ads per month?',o:['Under $10K a month','$10K to $30K a month','$30K to $100K a month','$100K to $250K a month','$250K+ a month']}
   ];
   var F=[['full_name','First and last name','rffull','text','name'],['email','Business email','rffull','email','email','name@company.com'],['phone','Phone number','rffull','tel','tel']];
   var FREEMAIL=/^(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|mac|aol|proton|protonmail|gmx|zoho|mail|comcast|att|sbcglobal|verizon|bellsouth|cox|charter)\./i;
@@ -721,7 +721,7 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
       inp.placeholder=c[2]==='1'?'(555) 555-5555':'Phone number'; inp.style.paddingLeft=(box.offsetWidth+8)+'px';}
     sel.onchange=function(){upd();inp.focus();}; upd();}
   function bar(n){return '<div class="rfbar"><i style="width:'+(n/T*100)+'%"></i></div>';}
-  function tierOf(s){return s.indexOf('Under')===0?'under15k':(s.indexOf('$15K to $30K')===0?'15k30k':'30kplus');}
+  function tierOf(s){return s.indexOf('Under')===0?'under15k':(s.indexOf('$10K to $30K')===0?'15k30k':'30kplus');}
   function keep(){var we=document.getElementById('rf-website'); if(we)a.site=we.value.trim(); F.concat([['g1'],['g2']]).forEach(function(f){var el=document.getElementById('rf-'+f[0]); if(el)a[f[0]]=el.value.trim();});}
   function draw(){
     if(i<Q.length){
@@ -765,7 +765,7 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
     if(tier==='under15k'){
       var cq=new URLSearchParams(); cq.set('first_name',a.first_name); if(a.last_name)cq.set('last_name',a.last_name); cq.set('email',a.email); cq.set('phone',a.ph); cq.set('utm_source',SRC||'web'); cq.set('utm_medium','application');
       var curl=WEBINAR+(WEBINAR.indexOf('?')<0?'?':'&')+cq.toString();
-      W.innerHTML=bar(T)+'<div class="rfdone rfmc"><span class="rftag">Free Masterclass</span><h3></h3><p>Our calls are for businesses spending $15K+ a month on ads. Until then, the masterclass will help you more.</p><p>We\'ll show you how to make high-quality Meta ad creatives. It\'s 100% free and we have Q&amp;A at the end.</p><p class="rfmcq">Want us to use your details to lock you in for Tuesday\'s class?</p><a class="rfgo rfmcb" href="'+esc(curl)+'">Save my free seat</a></div>';
+      W.innerHTML=bar(T)+'<div class="rfdone rfmc"><span class="rftag">Free Masterclass</span><h3></h3><p>Our calls are for businesses spending $10K+ a month on ads. Until then, the masterclass will help you more.</p><p>We\'ll show you how to make high-quality Meta ad creatives. It\'s 100% free and we have Q&amp;A at the end.</p><p class="rfmcq">Want us to use your details to lock you in for Tuesday\'s class?</p><a class="rfgo rfmcb" href="'+esc(curl)+'">Save my free seat</a></div>';
       W.querySelector('h3').textContent='Hey '+a.first_name+"! With your answers we believe you'd be a better fit for our free masterclass on Tuesday at 7 PM ET.";
       return;
     }
