@@ -313,7 +313,7 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
 
   </div></section>
   <section style="padding-top:50px"><div class="wrap center">
-    <div class="calbox"><iframe id="ra-cal" title="Book your 30-minute Ad Creative Audit Call" src="https://calendly.com/rapadcreatives/discovery-call?hide_gdpr_banner=1"></iframe></div>
+    <div class="calbox"><iframe id="ra-cal" title="Book your 30-minute Ad Creative Audit Call" src="https://calendly.com/rapadcreatives/discovery-call?hide_gdpr_banner=1&hide_event_type_details=1"></iframe></div>
     <p class="lead narrow" style="font-size:14px;margin-top:18px">Your class link still comes by email and text. Can't find a time that works? Email <a href="mailto:carson@rapads.co" style="color:var(--gold)">carson@rapads.co</a>.</p>
 <script>
 (function(){var VIDEO='';
@@ -321,7 +321,7 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
   if(!VIDEO&&v){v.remove();v=null;}
   if(VIDEO&&v){var m=VIDEO.match(/loom\.com\/(?:share|embed)\/([a-zA-Z0-9]+)/);v.style.border='1px solid rgba(201,151,31,.45)';v.style.padding='0';v.style.overflow='hidden';v.style.background='#000';
     v.innerHTML=(!m&&/\.(mp4|mov|webm)(\?|$)/i.test(VIDEO))?'<video src="'+VIDEO+'" controls playsinline preload="metadata" style="width:100%;height:100%;display:block"></video>':'<iframe src="'+(m?'https://www.loom.com/embed/'+m[1]+'?hideEmbedTopBar=true':VIDEO)+'" allowfullscreen style="width:100%;height:100%;border:0"></iframe>';}
-  var q=new URLSearchParams(location.search),p=new URLSearchParams({hide_gdpr_banner:'1',utm_source:'class',utm_medium:'audit'});
+  var q=new URLSearchParams(location.search),p=new URLSearchParams({hide_gdpr_banner:'1',hide_event_type_details:'1',utm_source:'class',utm_medium:'audit'});
   var ud={};try{ud=JSON.parse(localStorage.getItem('_ud')||'{}')||{};}catch(x){}
   var n=[q.get('first_name')||ud.first_name,q.get('last_name')||ud.last_name].filter(Boolean).join(' ')||q.get('name')||ud.full_name;
   if(n)p.set('name',n); var e=q.get('email')||ud.email; if(e)p.set('email',e);
