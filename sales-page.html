@@ -754,7 +754,7 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
     a.ph=ph;
     var go=W.querySelector('.rfgo'); go.disabled=true; go.textContent='One sec...';
     var tier=tierOf(a.meta_ad_spend);
-    var tag={under15k:'rapads under 15k','15k30k':'rapads 15k-30k','30kplus':'rapads 30k plus'}[tier];
+    var tag={under15k:'rapads under 10k','15k30k':'rapads 10k-30k','30kplus':'rapads 30k plus'}[tier];
     var body={first_name:a.first_name,last_name:a.last_name,email:a.email,phone:ph,website:a.website,industry:a.industry,decision_maker:(a.dm==='team'?'Yes, someone else joining':'Just me'),guest_emails:a.guests.join(', '),meta_ad_spend:a.meta_ad_spend,tier:tag,source:location.href};
     var sent=false; var done=function(){if(sent)return;sent=true;route(tier);};
     try{fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).then(done,done);}catch(x){done();}
