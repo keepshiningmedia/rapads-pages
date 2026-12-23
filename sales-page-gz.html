@@ -340,7 +340,7 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
   <!-- ============ BOOK ============ -->
   <section id="book">
     <div class="wrap center">
-      <span class="eyebrow">Book your free audit call</span>
+      <span class="eyebrow">Book your free audit&nbsp;call</span>
       <h2 style="text-wrap:balance">Answer 3 quick questions. Then pick a time.</h2>
       <p class="lead narrow" style="text-wrap:balance">Tell us where you're at with your ad creatives and we'll point you in the right direction. Takes about 15 seconds.</p>
       <div id="rfx" aria-live="polite"></div>
@@ -747,7 +747,7 @@ try{document.title='Rap Ads for Gen Z Companies | Rap Ads Media';}catch(e){}
   if(CALMAP[SRC]){CAL_15K=CALMAP[SRC][0];CAL_30K=CALMAP[SRC][1];}
   function utmQS(){var p=new URLSearchParams(location.search),q='&utm_source='+encodeURIComponent(SRC||'web');['utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(p.get(k))q+='&'+k+'='+encodeURIComponent(p.get(k));});return q;}
   var Q=[
-    {k:'industry',t:'What kind of business do you run?',o:['Ecommerce','Software / SaaS','Info, coaching or digital products','Online service (agency)','Local business','Other']},
+    {k:'customer_age',t:"What's the average age of your customers?",o:['Under 25','25 to 34','35 to 44','45 to 54','55+']},
     {k:'meta_ad_spend',t:'How much are you currently spending on ads per month?',o:['Under $10K a month','$10K to $30K a month','$30K to $100K a month','$100K to $250K a month','$250K+ a month']}
   ];
   var F=[['full_name','First and last name','rffull','text','name'],['email','Business email','rffull','email','email','name@company.com'],['phone','Phone number','rffull','tel','tel']];
@@ -809,7 +809,7 @@ try{document.title='Rap Ads for Gen Z Companies | Rap Ads Media';}catch(e){}
     var go=W.querySelector('.rfgo'); go.disabled=true; go.textContent='One sec...';
     var tier=tierOf(a.meta_ad_spend);
     var tag={under15k:'rapads under 10k','15k30k':'rapads 10k-30k','30kplus':'rapads 30k plus'}[tier];
-    var body={first_name:a.first_name,last_name:a.last_name,email:a.email,phone:ph,website:a.website,industry:a.industry,decision_maker:(a.dm==='team'?'Yes, someone else joining':'Just me'),guest_emails:a.guests.join(', '),meta_ad_spend:a.meta_ad_spend,tier:tag,source:location.href};
+    var body={first_name:a.first_name,last_name:a.last_name,email:a.email,phone:ph,website:a.website,customer_age:a.customer_age,decision_maker:(a.dm==='team'?'Yes, someone else joining':'Just me'),guest_emails:a.guests.join(', '),meta_ad_spend:a.meta_ad_spend,tier:tag,source:location.href};
     var sent=false; var done=function(){if(sent)return;sent=true;route(tier);};
     try{fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).then(done,done);}catch(x){done();}
     setTimeout(done,2500);
