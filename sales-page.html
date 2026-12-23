@@ -812,8 +812,8 @@ try{document.title='Rap Ads for Gen Z Companies | Rap Ads Media';}catch(e){}
     var go=W.querySelector('.rfgo'); go.disabled=true; go.textContent='One sec...';
     var tier=tierOf(a.meta_ad_spend);
     var huge=a.customer_age==='18 to 30'||a.hiphop==="Huge, it's part of their culture";
-    /* $30K+: audit. $10K-$30K: audit only if Gen Z or hip-hop is huge, else interview. Under $10K: interview if 31+ and huge, else free class. */
-    var dest=tier==='30kplus'?'audit':(tier==='15k30k'?(huge?'audit':'interview'):((a.customer_age!=='18 to 30'&&huge)?'interview':'webinar'));
+    /* $30K+: audit. $10K-$30K: audit only if Gen Z or hip-hop is huge, else interview. Under $10K: free class. */
+    var dest=tier==='30kplus'?'audit':(tier==='15k30k'?(huge?'audit':'interview'):'webinar');
     var tag={under15k:'rapads under 10k','15k30k':'rapads 10k-30k','30kplus':'rapads 30k plus'}[tier];
     var body={first_name:a.first_name,last_name:a.last_name,email:a.email,phone:ph,website:a.website,customer_age:a.customer_age,hiphop:a.hiphop||'',call_type:{audit:'30-min audit',interview:'15-min interview',webinar:'free class'}[dest],decision_maker:(a.dm==='team'?'Yes, someone else joining':'Just me'),guest_emails:a.guests.join(', '),meta_ad_spend:a.meta_ad_spend,tier:tag,source:location.href};
     var sent=false; var done=function(){if(sent)return;sent=true;route(dest);};
