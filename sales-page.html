@@ -304,7 +304,7 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
       </div>
 
       <div class="cta-row" style="padding-top:40px">
-        <a class="btn" id="vsl-cta" href="#book">Book your free audit call</a>
+        <a class="btn" id="vsl-cta" href="#book">Book your Rap Ad Demo&nbsp;Call</a>
         <p class="vsl-save" id="vsl-save">Not spending $30K/mo yet? <a href="https://rapads.co/class">Join our free live class &rarr;</a></p>
       </div>
 
@@ -340,7 +340,7 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
   <!-- ============ BOOK ============ -->
   <section id="book">
     <div class="wrap center">
-      <span class="eyebrow">Book your free audit&nbsp;call</span>
+      <span class="eyebrow">Book your free Rap Ad Demo&nbsp;Call</span>
       <h2 style="text-wrap:balance">Answer a few quick questions. Then pick a&nbsp;time.</h2>
       <p class="lead narrow" style="text-wrap:balance">Tell us where you're at with your ad creatives and we'll point you in the right direction. Takes about 15 seconds.</p>
       <div id="rfx" aria-live="polite"></div>
@@ -395,7 +395,7 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
           </div>
         </div>
       </div>
-      <div class="cta-row"><a class="btn" href="#book">Book your free audit call</a></div>
+      <div class="cta-row"><a class="btn" href="#book">Book your Rap Ad Demo&nbsp;Call</a></div>
     </div>
   </section>
 
@@ -667,8 +667,8 @@ body *:has(.ram){padding:0!important;margin:0!important;max-width:none!important
   <div class="final">
     <span class="wave" data-wave></span>
     <h2 style="text-wrap:balance">Your customers grew up on rap. Your ads should sound like&nbsp;it.</h2>
-    <p class="lead narrow">Book a free 30-minute audit call. We'll look at your best ad and show you where rap fits.</p>
-    <div class="cta-row" style="padding-top:36px"><a class="btn" href="#book">Book your free audit call</a></div>
+    <p class="lead narrow">Book a free Rap Ad Demo Call. We'll look at your best ad and show you what a rap version could look&nbsp;like.</p>
+    <div class="cta-row" style="padding-top:36px"><a class="btn" href="#book">Book your Rap Ad Demo&nbsp;Call</a></div>
   </div>
 
   <!-- ============ FOOTER ============ -->
@@ -815,7 +815,7 @@ try{document.title='Rap Ads for Gen Z Companies | Rap Ads Media';}catch(e){}
     /* $30K+: audit. $10K-$30K: audit only if Gen Z or hip-hop is huge, else interview. Under $10K: free class. */
     var dest=tier==='30kplus'?'audit':(tier==='15k30k'?(huge?'audit':'interview'):'webinar');
     var tag={under15k:'rapads under 10k','15k30k':'rapads 10k-30k','30kplus':'rapads 30k plus'}[tier];
-    var body={first_name:a.first_name,last_name:a.last_name,email:a.email,phone:ph,website:a.website,customer_age:a.customer_age,hiphop:a.hiphop||'',call_type:{audit:'30-min audit',interview:'15-min interview',webinar:'free class'}[dest],call_tag:{audit:'rapads audit call',interview:'rapads interview call',webinar:'rapads free class'}[dest],decision_maker:(a.dm==='team'?'Yes, someone else joining':'Just me'),guest_emails:a.guests.join(', '),meta_ad_spend:a.meta_ad_spend,tier:tag,source:location.href};
+    var body={first_name:a.first_name,last_name:a.last_name,email:a.email,phone:ph,website:a.website,customer_age:a.customer_age,hiphop:a.hiphop||'',call_type:{audit:'Rap Ad Demo Call',interview:'15-min interview',webinar:'free class'}[dest],call_tag:{audit:'rapads audit call',interview:'rapads interview call',webinar:'rapads free class'}[dest],decision_maker:(a.dm==='team'?'Yes, someone else joining':'Just me'),guest_emails:a.guests.join(', '),meta_ad_spend:a.meta_ad_spend,tier:tag,source:location.href};
     var sent=false; var done=function(){if(sent)return;sent=true;route(dest);};
     try{fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).then(done,done);}catch(x){done();}
     setTimeout(done,2500);
@@ -831,7 +831,7 @@ try{document.title='Rap Ads for Gen Z Companies | Rap Ads Media';}catch(e){}
     }
     var base=dest==='interview'?CAL_15K:CAL_30K;
     var url=base+'?name='+encodeURIComponent(name)+'&email='+encodeURIComponent(a.email)+'&a1='+encodeURIComponent(a.ph)+(a.website?'&a2='+encodeURIComponent(a.website):'')+'&a3='+(a.dm==='team'?'2':'1')+(a.guests.length?'&guests='+encodeURIComponent(a.guests.join(',')):'')+utmQS();
-    W.innerHTML=bar(T)+'<div class="rfdone"><span class="rftag">'+(dest==='interview'?'Ad Creative Interview Call':'Ad Creative Audit Call')+'</span><h3>You are in. Opening the calendar...</h3><p>If it does not open, <a href="'+esc(url)+'" style="color:#C9971F">tap here to pick a time</a>.</p></div>';
+    W.innerHTML=bar(T)+'<div class="rfdone"><span class="rftag">'+(dest==='interview'?'Ad Creative Interview Call':'Rap Ad Demo Call')+'</span><h3>You are in. Opening the calendar...</h3><p>If it does not open, <a href="'+esc(url)+'" style="color:#C9971F">tap here to pick a time</a>.</p></div>';
     location.href=url;
   }
   draw();
@@ -840,7 +840,7 @@ try{document.title='Rap Ads for Gen Z Companies | Rap Ads Media';}catch(e){}
 
 <script>
 (function(){
-  var CHAPTERS=[[0,"Who this is for"],[60,"Client results"],[157,"What we don't change"],[191,"Why rap works"],[266,"My background"],[294,"How our process works"],[337,"Rap ads vs. the usual way"],[374,"How this helps you"],[400,"Book your audit call"]];
+  var CHAPTERS=[[0,"Who this is for"],[60,"Client results"],[157,"What we don't change"],[191,"Why rap works"],[266,"My background"],[294,"How our process works"],[337,"Rap ads vs. the usual way"],[374,"How this helps you"],[400,"Book your demo call"]];
   var LIGHT=[[56,59],[183,190],[401,99999]];
   var v=document.querySelector('.ram .vsl video'), cta=document.getElementById('vsl-cta'), save=document.getElementById('vsl-save');
   var list=document.getElementById('vchap-list'), rail=document.getElementById('vchap-rail'), fill=document.getElementById('vchap-fill');
